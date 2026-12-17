@@ -179,14 +179,6 @@ jobs:
           release_number: ${{ steps.create_release.outputs.release_number }}
           environments: "pr${{ github.event.pull_request.number }}"
 
-      - name: Await deployment completion 🐙
-        if: ${{ env.SHOULD_DEPLOY }}
-        uses: OctopusDeploy/await-task-action@v4
-        with:
-          server_task_id: ${{ fromJson(steps.deploy_release.outputs.server_tasks)[0].serverTaskId }}
-          polling_interval: 10
-          timeout_after: 900
-
   pr-ready:
     runs-on: ubuntu-latest
     needs: [build, deploy-ephemeral]
